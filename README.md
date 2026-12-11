@@ -71,6 +71,27 @@ confirmation.
 
 ---
 
+## Development
+
+Use a current stable Rust toolchain with support for edition 2024 and Cargo
+resolver 3. The workspace does not declare a minimum Rust version; the commands
+below were verified with Rust and Cargo 1.95.0.
+
+From the repository root, build and test all five workspace crates (`cli`,
+`compiler`, `gpu`, `isasim`, and `model`) using the committed `Cargo.lock`:
+
+```console
+cargo build --workspace --locked
+cargo test --workspace --locked
+```
+
+Cargo may download Rust dependencies on the first build. These are separate
+from the roughly 1.4 GB model download triggered by `titania run`: building and
+running the workspace tests do not require model weights. With Cargo dependencies
+already cached, both commands also work with `CARGO_NET_OFFLINE=true`.
+
+---
+
 ## Running on the Titania GPU
 
 `titania run --device isasim` runs the same model on a simulated Titania GPU. Each
